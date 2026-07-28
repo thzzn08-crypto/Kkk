@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tenho uma pergunta ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff8fb1,#ff4d6d);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+    text-align:center;
+}
+
+.caixa{
+    background:rgba(255,255,255,0.15);
+    padding:30px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 20px rgba(0,0,0,.2);
+}
+
+h1{
+    font-size:38px;
+}
+
+p{
+    font-size:20px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin:10px;
+}
+
+#sim{
+    background:#4CAF50;
+    color:white;
+}
+
+#nao{
+    background:#e53935;
+    color:white;
+    position:relative;
+}
+</style>
+</head>
+
+<body>
+
+<div class="caixa">
+    <h1>❤️ Tenho uma pergunta... ❤️</h1>
+    <p>Você aceita namorar comigo?</p>
+
+    <button id="sim" onclick="aceitou()">SIM 💖</button>
+    <button id="nao" onmouseover="fugir()">NÃO 😅</button>
+</div>
+
+<script>
+function aceitou(){
+    document.body.innerHTML = `
+    <div style="display:flex;justify-content:center;align-items:center;height:100vh;flex-direction:column;color:white;background:#ff4d6d;text-align:center;">
+        <h1>🥹❤️ Eu sabia!! ❤️🥹</h1>
+        <h2>Agora somos oficialmente um casal! 💍💕</h2>
+    </div>`;
+}
+
+function fugir(){
+    const botao=document.getElementById("nao");
+    botao.style.position="absolute";
+    botao.style.left=Math.random()*(window.innerWidth-100)+"px";
+    botao.style.top=Math.random()*(window.innerHeight-50)+"px";
+}
+</script>
+
+</body>
+</html>
